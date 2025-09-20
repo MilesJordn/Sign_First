@@ -1,0 +1,11 @@
+<div class="card">
+  <h2>AI Signature Verification</h2>
+
+  <input type="file" (change)="onFileSelected($event)" aria-label="Upload signature file">
+  <button (click)="verifySignature()">Verify</button>
+
+  <div *ngIf="result">
+    <p *ngIf="result.match">✅ Signature verified! (Confidence: {{ result.confidence | number:'1.0-2' }})</p>
+    <p *ngIf="!result.match">❌ Signature does not match (Confidence: {{ result.confidence | number:'1.0-2' }})</p>
+  </div>
+</div>

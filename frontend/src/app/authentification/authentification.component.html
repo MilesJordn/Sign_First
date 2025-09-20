@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentification de Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+  /* Base & Reset */
+*{ box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI",sans-serif }
+html,body{ height:100% }
+body{
+  display:flex; min-height:100vh; background:#f4f4f4; color:#333;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+/* Sidebar */
+.sidebar{
+  width:220px; background:#111; color:#fff; display:flex; flex-direction:column;
+  padding:20px 10px; position:fixed; inset:0 auto 0 0; height:100%;
+}
+.sidebar h2{
+  text-align:center; margin-bottom:24px; color:#e50914; font-size:1.6rem; letter-spacing:.3px
+}
+.sidebar a{
+  padding:12px 16px; display:flex; align-items:center; gap:10px;
+  color:#f1f1f1; text-decoration:none; font-size:1rem; border-radius:10px;
+  transition:background .18s ease, transform .15s ease, color .18s ease;
+  outline:none;
+}
+.sidebar a:hover{ background:#e50914; color:#fff; transform:translateX(2px) }
+.sidebar a:focus-visible{ box-shadow:0 0 0 4px rgba(229,9,20,.35); background:#1b1b1b }
+
+/* Main content wrapper */
+.main-content{ margin-left:220px; flex:1; display:flex; flex-direction:column }
+
+/* Navbar */
+.navbar{
+  height:60px; background:#fff; display:flex; gap:12px; align-items:center; justify-content:flex-end;
+  padding:0 20px; box-shadow:0 2px 8px rgba(0,0,0,.08); position:sticky; top:0; z-index:100; border-radius:12px;
+}
+.navbar span{ font-weight:700; color:#111 }
+.navbar button{
+  background:#e50914; color:#fff; border:none; padding:9px 14px; border-radius:10px; cursor:pointer; font-weight:700;
+  transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.navbar button:hover{ background:#b20710; transform:translateY(-1px) }
+.navbar button:focus-visible{ outline:none; box-shadow:0 0 0 4px rgba(229,9,20,.35) }
+.navbar button:disabled{ opacity:.6; cursor:not-allowed }
+
+/* Auth container (carte) */
+.auth-container{
+  background:#fff; margin:20px auto; padding:24px 32px 36px; border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1); max-width:800px; border:1px solid #e5e7eb;
+}
+
+/* En-tête de la section centrale (version compacte utilisée) */
+.auth-wrap{ max-width:780px; margin:24px auto; padding:0 16px }
+.auth-header{
+  display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.auth-header h2{ margin:0; font-size:1.6rem; color:#111; display:flex; gap:.6rem; align-items:center }
+.welcome{ margin:0; opacity:.85 }
+.logout{
+  background:none; border:none; color:#e74c3c; cursor:pointer; padding:8px 10px; border-radius:8px;
+  transition:background .18s ease, transform .18s ease;
+}
+.logout:hover{ background:#fee2e2; transform:translateY(-1px) }
+.logout:focus-visible{ outline:none; box-shadow:0 0 0 4px rgba(239,68,68,.35) }
+
+/* Barre de progression (si utilisée ailleurs) */
+.progressbar{ display:flex; justify-content:space-between; margin:18px 0 28px; counter-reset:step }
+.progress-step{ position:relative; text-align:center; flex:1 }
+.progress-step::before{
+  counter-increment:step; content:counter(step);
+  width:36px; height:36px; line-height:36px; border:2px solid #d1d5db; border-radius:50%;
+  display:block; margin:0 auto 8px; background:#fff; color:#111; font-weight:800; transition:border-color .2s, background .2s, color .2s;
+}
+.progress-step::after{
+  content:''; position:absolute; width:100%; height:3px; background:#e5e7eb; top:16px; left:-50%; z-index:-1; transition:background .2s
+}
+.progress-step:first-child::after{ content:none }
+.progress-step-active::before{ border-color:#e50914; background:#e50914; color:#fff }
+.progress-step-active::after{ background:#e50914 }
+.progress-label{ font-size:.9rem; color:#555 }
+
+/* Étapes de formulaire (si wizard) */
+.form-step{ display:none; flex-direction:column }
+.form-step-active{ display:flex }
+
+/* Formulaire d’authentification */
+.auth-form .row{
+  display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:end;
+}
+.input-block{ display:flex; flex-direction:column; gap:6px }
+.input-block label{ font-weight:800; color:#111 }
+.input-block input[type="file"],
+.input-block input[type="text"]{
+  padding:10px 14px; border-radius:10px; border:1px solid #d1d5db; font-size:1rem; background:#fff; color:#111;
+  transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.input-block input[type="file"]{ padding:10px; background:#fafafa }
+.input-block input:focus{ outline:none; border-color:#e50914; box-shadow:0 0 0 4px rgba(229,9,20,.18) }
+.input-block input[disabled]{ background:#f3f4f6; cursor:not-allowed; opacity:.9 }
+.hint{ font-size:.85rem; color:#6b7280 }
+
+/* Séparateur “ou” */
+.or-sep{
+  align-self:center; color:#6b7280; padding:0 6px; font-weight:700; opacity:.75; user-select:none;
+}
+
+/* Boutons */
+.btn-row{ margin-top:14px }
+.btn{
+  padding:10px 16px; border-radius:10px; border:none; cursor:pointer; color:#fff; font-weight:800;
+  display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+  transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.btn.primary{ background:#db0000 }
+.btn.primary:hover{ background:#000000; transform:translateY(-1px) }
+.btn:focus-visible{ outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.28) }
+.btn[disabled]{ opacity:.6; cursor:not-allowed; transform:none }
+
+/* Alertes */
+.alert{ margin:12px 0; padding:10px 12px; border-radius:10px; border:1px solid transparent; font-weight:600 }
+.alert-success{ background:#ecfdf5; color:#065f46; border-color:#bbf7d0 }
+.alert-danger{ background:#fef2f2; color:#991b1b; border-color:#fecaca }
+
+/* Résultat */
+.result{ margin-top:18px; background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px }
+.result h3{ margin-bottom:8px; font-size:1.1rem }
+.result ul{ padding-left:18px; line-height:1.55 }
+.result code{
+  user-select:all; padding:2px 6px; background:#111; color:#f3f4f6; border-radius:6px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Groupes de navigation d'étapes (si utilisés) */
+.btn-group{ display:flex; justify-content:space-between; gap:.75rem; margin-top:20px }
+.btn-next{ background:#e50914 }
+.btn-next:hover{ background:#b20710; transform:translateY(-1px) }
+.btn-prev{ background:#555 }
+.btn-prev:hover{ background:#333; transform:translateY(-1px) }
+
+/* Responsive */
+@media (max-width: 900px){
+  .navbar{ border-radius:10px }
+}
+@media (max-width: 768px){
+  .sidebar{ width:60px; padding-top:10px }
+  .sidebar h2{ display:none }
+  .sidebar a{ justify-content:center; font-size:.95rem; padding:12px }
+  .sidebar a i{ margin:0 }
+  .main-content{ margin-left:60px }
+  .auth-wrap{ padding:0 12px }
+  .auth-form .row{ grid-template-columns:1fr; gap:10px }
+  .or-sep{ order:-1; justify-self:center }
+}
+@media (max-width: 480px){
+  .btn-group{ flex-direction:column }
+  .btn-group .btn{ width:100% }
+}
+
+/* Animation */
+@keyframes slideInNavbar{ from{ transform:translateY(-10px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+/* Respect des préférences */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2> S-First</h2>
+    <a href="/dashboard"><i class="fa-solid fa-home"></i> Home</a>
+    <a href="/signature"><i class="fa-solid fa-pen-alt"></i> Signature</a>
+    <a href="/document"><i class="fa-solid fa-folder"></i> Documents</a>
+    <!-- <a href="/demande"><i class="fa-solid fa-history"></i> demande</a> -->
+    <a href="/authentification"><i class="fa-solid fa-lock"></i> Authentification</a>
+  </div>
+  <div class="main-content">
+
+    <!-- Navbar -->
+    <div class="navbar">
+      <i class="fa-solid fa-user"></i>
+      <span>{{ username }}</span>
+      <button (click)="logout()"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button>
+    </div>
+
+
+<div class="auth-wrap">
+  <header class="auth-header">
+    <h2><i class="fa-solid fa-shield-check"></i> Authentification de document</h2>
+    <p *ngIf="username" class="welcome">Connecté en tant que <strong>{{ username }}</strong></p>
+    <button class="btn-link logout" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+    </button>
+  </header>
+
+  <!-- Messages -->
+  <div *ngIf="statusMessage"
+       class="alert"
+       [class.alert-success]="success"
+       [class.alert-danger]="!success">
+    {{ statusMessage }}
+  </div>
+
+  <!-- Formulaire de vérification -->
+  <form (ngSubmit)="verify()" class="auth-form" novalidate>
+    <div class="row">
+      <div class="input-block">
+        <label for="file">Fichier (pdf / png / jpg / jpeg / docx)</label>
+        <input id="file"
+               type="file"
+               (change)="onFileSelected($event)"
+               [disabled]="loading"
+               accept=".pdf,.png,.jpg,.jpeg,.docx,application/pdf,image/png,image/jpeg,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        <small class="hint">Option 1: choisissez un fichier.</small>
+      </div>
+
+      <div class="or-sep">ou</div>
+
+      <div class="input-block">
+        <label for="hash">Hash SHA-256 (64 hex)</label>
+        <input id="hash"
+               type="text"
+               [(ngModel)]="enteredHash"
+               name="hash"
+               [disabled]="loading"
+               placeholder="ex: 9f2c... (64 caractères hexadécimaux)" />
+        <small class="hint">Option 2: collez un hash hexadécimal (64 caractères).</small>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="btn primary" [disabled]="loading">
+        <span *ngIf="!loading"><i class="fa-solid fa-magnifying-glass"></i> Vérifier</span>
+        <span *ngIf="loading"><i class="fa-solid fa-spinner fa-spin"></i> Vérification...</span>
+      </button>
+    </div>
+  </form>
+
+  <!-- Détails du résultat -->
+  <section *ngIf="lastCheck" class="result">
+    <h3>Résultat</h3>
+    <ul>
+      <li><strong>Succès :</strong> {{ lastCheck.success ? 'Oui' : 'Non' }}</li>
+      <li><strong>Raison :</strong> {{ lastCheck.reason || '—' }}</li>
+      <li *ngIf="lastCheck.matchedDocumentId != null"><strong>ID document :</strong> {{ lastCheck.matchedDocumentId }}</li>
+      <li *ngIf="lastCheck.hash"><strong>Hash :</strong> <code>{{ lastCheck.hash }}</code></li>
+      <li *ngIf="lastCheck.fileName"><strong>Fichier :</strong> {{ lastCheck.fileName }}</li>
+      <li *ngIf="lastCheck.fileSize != null"><strong>Taille :</strong> {{ lastCheck.fileSize }} octets</li>
+      <li *ngIf="lastCheck.verifiedAt"><strong>Vérifié le :</strong> {{ lastCheck.verifiedAt | date:'short' }}</li>
+    </ul>
+  </section>
+</div>
+
+</div>
+
+
+
+
+</body>
+</html>

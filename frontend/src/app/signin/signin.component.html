@@ -1,0 +1,68 @@
+<div class="container">
+  <!-- Partie gauche avec image -->
+  <div class="left">
+    <div class="left-text">
+      <h1><i class="fa-solid fa-file-signature icon-bounce"></i> A F B</h1>
+      <p>Simplifiez vos transactions en toute sécurité grâce à notre solution moderne et rapide de signature numérique.</p>
+    </div>
+  </div>
+
+  <!-- Partie droite avec formulaire -->
+  <div class="right">
+    <div class="form-box">
+      <h2><i class="fa-solid fa-lock icon-rotate"></i> Connexion</h2>
+
+      <form [formGroup]="signinForm" (ngSubmit)="onSubmit()">
+
+  <!-- Champ email -->
+  <div class="input-group">
+    <input
+      type="email"
+      placeholder="Votre email"
+      formControlName="email"
+      [class.is-invalid]="f['email'].invalid && (f['email'].dirty || f['email'].touched)"
+      required
+    />
+    <i class="fa-solid fa-envelope icon-input"></i>
+  </div>
+  <div class="error" *ngIf="f['email'].invalid && (f['email'].dirty || f['email'].touched)">
+    <small *ngIf="f['email'].errors?.['required']">L'email est requis.</small>
+    <small *ngIf="f['email'].errors?.['email']">Email invalide.</small>
+  </div>
+
+  <!-- Champ mot de passe -->
+  <div class="input-group">
+    <input
+      type="password"
+      placeholder="Mot de passe"
+      formControlName="password"
+      [class.is-invalid]="f['password'].invalid && (f['password'].dirty || f['password'].touched)"
+      required
+    />
+    <i class="fa-solid fa-key icon-input"></i>
+  </div>
+  <div class="error" *ngIf="f['password'].invalid && (f['password'].dirty || f['password'].touched)">
+    <small *ngIf="f['password'].errors?.['required']">Le mot de passe est requis.</small>
+    <small *ngIf="f['password'].errors?.['minlength']">Le mot de passe doit contenir au moins 6 caractères.</small>
+  </div>
+
+  <!-- Messages de succès / erreur serveur -->
+  <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <!-- Bouton submit -->
+  <button type="submit" class="btn" [disabled]="loading || signinForm.invalid">
+    <span *ngIf="!loading"><i class="fa-solid fa-right-to-bracket"></i> Se connecter</span>
+    <span *ngIf="loading"><i class="fa-solid fa-spinner fa-spin"></i> Connexion...</span>
+  </button>
+
+</form>
+
+
+      <div class="extra">
+        <p><a href="#">Mot de passe oublié ?</a></p>
+        <p>Pas encore de compte ? <a href="signup">S'inscrire</a></p>
+      </div>
+    </div>
+  </div>
+</div>
