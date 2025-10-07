@@ -1,215 +1,88 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard | Signature Électronique</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2><i class="fa-solid fa-file-signature"></i> S-First</h2>
 
+  <nav>
+    <a *ngIf="isLoggedIn" routerLink="/signature">
+      <i class="fa-solid fa-pen-alt"></i>
+      <span>Signature</span>
+    </a>
+    <a *ngIf="isLoggedIn" routerLink="/document">
+      <i class="fa-solid fa-folder"></i>
+      <span>Documents</span>
+    </a>
+    <a *ngIf="isLoggedIn" routerLink="/demande">
+      <i class="fa-solid fa-history"></i>
+      <span>Request</span>
+    </a>
 
-  <style>
-     *{margin:0;padding:0;box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;
-      display:flex;min-height:100vh;background:#f4f4f4;color:#333;line-height:1.6;
-      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-    }
+    <!-- Always visible -->
+    <a routerLink="/authentification">
+      <i class="fa-solid fa-lock"></i>
+      <span>Authentication</span>
+    </a>
+  </nav>
+</div>
 
-    /* Sidebar */
-    .sidebar{
-      width:280px;min-height:100vh;
-      background:linear-gradient(135deg,#1a1a1a 0%,#0f0f0f 100%);
-      color:#fff;padding:2rem 0;position:fixed;left:0;top:0;z-index:1000;
-      border-right:1px solid rgba(255,255,255,.08);box-shadow:4px 0 18px rgba(0,0,0,.12);
-      animation:slideInLeft .5s ease-out;
-    }
-    .sidebar .brand{ text-align:center; margin-bottom:2.5rem }
-    .sidebar .brand img{ width:200px; height:auto; border-radius:12px; transition:.3s }
-    .sidebar .brand img:hover{ transform:scale(1.04); filter:brightness(1.2) }
-    .sidebar nav{ padding:0 1rem }
-    .sidebar a{
-      display:flex;align-items:center;gap:.9rem;
-      padding:.9rem 1.2rem;margin-bottom:.4rem;
-      color:#cfcfcf;text-decoration:none;font-weight:600;border-radius:10px;
-      position:relative;transition:.25s ease;
-    }
-    .sidebar a:hover{ background:#e50914;color:#fff; transform:translateX(6px) }
-    .sidebar a i{ width:20px;text-align:center }
-
-    /* Content global */
-    .content{
-      margin-left:280px;flex:1;min-height:100vh;
-      background:#fff;display:flex;flex-direction:column;
-      animation:slideInRight .5s ease-out;
-    }
-
-    /* Navbar */
-    .navbar{
-      background:#fff;
-      padding:1rem 2rem;
-      display:flex;justify-content:flex-end;align-items:center;gap:1rem;
-      border-bottom:1px solid rgba(0,0,0,.08);
-      box-shadow:0 2px 8px rgba(0,0,0,.08);
-      position:sticky;top:0;z-index:100;
-    }
-    .navbar .user-info{ display:flex;align-items:center;gap:.8rem;font-weight:600;color:#444 }
-    .navbar .user-info i{ color:#e50914 }
-    .navbar button,.btn{
-      background:linear-gradient(135deg,#e50914,#b20710);
-      color:#fff;padding:.6rem 1.2rem;border:none;border-radius:10px;cursor:pointer;
-      font-weight:600;display:inline-flex;align-items:center;gap:.4rem;
-      box-shadow:0 2px 10px rgba(229,9,20,.28);transition:.2s
-    }
-    .navbar button:hover,.btn:hover{
-      transform:translateY(-2px);box-shadow:0 6px 18px rgba(229,9,20,.35);
-      background:linear-gradient(135deg,#b20710,#e50914)
-    }
-
-    /* Main content */
-    .main-content{ padding:2rem; max-width:1200px; margin:0 auto; flex:1 }
-    .main-content h1{
-      font-size:2.2rem;font-weight:800;margin-bottom:1rem;
-      background:linear-gradient(135deg,#111,#444);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent
-    }
-    .main-content p{ font-size:1.05rem;color:#666;margin-bottom:2rem }
-
-    /* Cards */
-    .dashboard-cards{
-      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-      gap:1.5rem
-    }
-    .dashboard-card{
-      background:#fff;padding:1.6rem;border-radius:12px;border:1px solid rgba(0,0,0,.06);
-      box-shadow:0 4px 14px rgba(0,0,0,.08);transition:.25s;position:relative;overflow:hidden;
-      animation:fadeInUp .6s ease both
-    }
-    .dashboard-card::before{
-      content:"";position:absolute;top:0;left:0;right:0;height:4px;
-      background:linear-gradient(90deg,#e50914,#b20710)
-    }
-    .dashboard-card:hover{ transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,.14) }
-    .dashboard-card h3{ font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem }
-    .dashboard-card i{ color:#e50914 }
-    .dashboard-card p{ color:#555 }
-
-    /* Animations */
-    @keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
-    @keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
-    @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-    /* Responsive */
-    @media(max-width:1024px){
-      .sidebar{ width:240px }
-      .content{ margin-left:240px }
-    }
-    @media(max-width:768px){
-      .sidebar{ position:relative; width:100%; min-height:auto }
-      .content{ margin-left:0 }
-      .main-content{ padding:1.5rem }
-    }
-    @media(max-width:480px){
-      .sidebar .brand img{ width:160px }
-      .main-content h1{ font-size:1.7rem }
-      .dashboard-card{ padding:1.2rem }
-    }
-  </style>
-</head>
-<body>
-  <!-- dashboard.component.html -->
-  <div class="sidebar">
-    <div class="brand">
-      <img src="https://upload.wikimedia.org/wikipedia/fr/e/eb/Logo_Afriland.png" alt="Afriland Logo">
-    </div>
-
-    <nav>
-
-      <a *ngIf="isLoggedIn" href="/signature">
-        <i class="fa-solid fa-pen-alt"></i>
-        <span>Signature</span>
+<div class="content">
+  <div class="navbar">
+    <ng-container *ngIf="!isLoggedIn">
+      <a routerLink="/signin">
+        <button>
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Login</span>
+        </button>
       </a>
-      <a *ngIf="isLoggedIn" href="/document">
-        <i class="fa-solid fa-folder"></i>
-        <span>Documents</span>
-      </a>
-      <!-- <a *ngIf="isLoggedIn" href="/demande">
-        <i class="fa-solid fa-history"></i>
-        <span>Demande</span>
-      </a> -->
+    </ng-container>
 
-      <!-- Toujours visible -->
-      <a href="/authentification">
-        <i class="fa-solid fa-lock"></i>
-        <span>Authentification</span>
-      </a>
-    </nav>
+    <ng-container *ngIf="isLoggedIn">
+      <div class="user-info">
+        <i class="fa-solid fa-user"></i>
+        <span>{{ username }}</span>
+        <button (click)="logout()">
+          <i class="fa-solid fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </ng-container>
   </div>
 
-  <div class="content">
-    <div class="navbar">
-      <!-- Si non connecté -->
-      <ng-container *ngIf="!isLoggedIn">
-        <a href="/signin">
-          <button>
-            <i class="fa-solid fa-right-to-bracket"></i>
-            <span>Connexion</span>
-          </button>
-        </a>
-      </ng-container>
+  <div class="main-content">
+    <h1>Welcome to the Dashboard</h1>
+    <p>Efficiently manage your electronic signatures, documents and requests with our intuitive and secure interface.</p>
 
-      <!-- Si connecté -->
-      <ng-container *ngIf="isLoggedIn">
-        <div class="user-info">
-          <i class="fa-solid fa-user"></i>
-          <span>{{ username }}</span>
-          <button (click)="logout()">
-            <i class="fa-solid fa-sign-out-alt"></i>
-            <span>Déconnexion</span>
-          </button>
-        </div>
-      </ng-container>
-    </div>
+    <div class="dashboard-cards">
+      <div class="dashboard-card">
+        <h3>
+          <i class="fa-solid fa-pen-alt"></i>
+          Electronic Signature
+        </h3>
+        <p>Create and manage your digital signatures securely with our cutting-edge technology.</p>
+      </div>
 
-    <!-- Contenu principal -->
-    <div class="main-content">
-      <h1>Bienvenue sur le Tableau de bord</h1>
-      <p>Gérez efficacement vos signatures électroniques, documents et demandes grâce à notre interface intuitive et sécurisée.</p>
+      <div class="dashboard-card">
+        <h3>
+          <i class="fa-solid fa-folder"></i>
+          Document Management
+        </h3>
+        <p>Organize, store and share your important documents in a secure environment.</p>
+      </div>
 
-      <div class="dashboard-cards">
-        <div class="dashboard-card">
-          <h3>
-            <i class="fa-solid fa-pen-alt"></i>
-            Signature Électronique
-          </h3>
-          <p>Créez et gérez vos signatures numériques en toute sécurité avec notre technologie de pointe.</p>
-        </div>
+      <div class="dashboard-card">
+        <h3>
+          <i class="fa-solid fa-history"></i>
+          Request Tracking
+        </h3>
+        <p>View the history of your requests and track their progress in real time.</p>
+      </div>
 
-        <div class="dashboard-card">
-          <h3>
-            <i class="fa-solid fa-folder"></i>
-            Gestion des Documents
-          </h3>
-          <p>Organisez, stockez et partagez vos documents importants dans un environnement sécurisé.</p>
-        </div>
-
-        <div class="dashboard-card">
-          <h3>
-            <i class="fa-solid fa-history"></i>
-            Suivi des Demandes
-          </h3>
-          <p>Consultez l'historique de vos demandes et suivez leur progression en temps réel.</p>
-        </div>
-
-        <div class="dashboard-card">
-          <h3>
-            <i class="fa-solid fa-shield-alt"></i>
-            Sécurité Avancée
-          </h3>
-          <p>Bénéficiez d'un niveau de sécurité bancaire pour toutes vos transactions numériques.</p>
-        </div>
+      <div class="dashboard-card">
+        <h3>
+          <i class="fa-solid fa-shield-alt"></i>
+          Advanced Security
+        </h3>
+        <p>Benefit from bank-level security for all your digital transactions.</p>
       </div>
     </div>
   </div>
-</body>
-</html>
+</div>

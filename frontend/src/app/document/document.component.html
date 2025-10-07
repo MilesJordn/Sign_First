@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Documents | Signature Électronique</title>
+  <title>Documents | Electronic Signature</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
   /* Reset & base */
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif}
-body{display:flex;min-height:100vh;background:#f4f4f4;color:#333}
+body{display:flex;min-height:100vh;background:#ffffff;color:#333}
 
 /* Sidebar */
 .sidebar{
@@ -34,8 +34,8 @@ body{display:flex;min-height:100vh;background:#f4f4f4;color:#333}
 
 /* Navbar */
 .navbar{
-  height:60px;background:#fff;display:flex;justify-content:flex-end;align-items:center;
-  padding:0 20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.07);
+  height:60px;background:#1a1a1a;display:flex;justify-content:flex-end;align-items:center;
+  padding:0 20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.8);
   position:sticky;top:0;z-index:100;animation:slideInNavbar .45s ease-out both
 }
 .navbar button{
@@ -45,19 +45,19 @@ body{display:flex;min-height:100vh;background:#f4f4f4;color:#333}
 .navbar button:hover{ background:#b20710; transform:translateY(-1px) }
 
 /* Section titre */
-h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
+h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#333 }
 
 /* Conteneur documents */
 .document-container{
-  background:#fff;border:1px solid #e5e7eb;border-radius:14px;
-  padding:16px 16px 20px;margin-top:16px;box-shadow:0 8px 20px rgba(0,0,0,.06)
+  background:#f9f9f9;border:1px solid rgba(0,0,0,0.1);border-radius:14px;
+  padding:16px 16px 20px;margin-top:16px;box-shadow:0 8px 20px rgba(0,0,0,.1)
 }
 
 /* Upload */
 .upload-row{ display:flex; gap:.5rem; align-items:center; flex-wrap:wrap }
 .upload-row input[type="file"]{
-  padding:8px 10px;border:1px dashed #d1d5db;border-radius:10px;background:#fafafa;
-  color:#444; max-width:100%; cursor:pointer
+  padding:8px 10px;border:1px dashed #444;border-radius:10px;background:#ffffff;
+  color:#333; max-width:100%; cursor:pointer
 }
 .btn-upload{
   background:#e50914;color:#fff;border:none;padding:9px 14px;border-radius:10px;
@@ -67,18 +67,18 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
 .btn-upload:hover:not([disabled]){ background:#b20710; transform:translateY(-1px) }
 
 /* Liste des documents */
-.loading,.empty{ color:#6b7280; padding:.5rem 0 }
+.loading,.empty{ color:#666; padding:.5rem 0 }
 .document-list{
   display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
   gap:14px; margin-top:10px
 }
 .document-box{
-  border:1px solid #e5e7eb;border-radius:12px;padding:14px;background:#fff;
-  box-shadow:0 6px 16px rgba(0,0,0,.05); text-align:left; color:#111
+  border:1px solid rgba(0,0,0,0.1);border-radius:12px;padding:14px;background:#f9f9f9;
+  box-shadow:0 6px 16px rgba(0,0,0,.1); text-align:left; color:#333
 }
-.document-box h3{ font-size:1.05rem; font-weight:800; margin:2px 0 6px; word-break:break-word }
+.document-box h3{ font-size:1.05rem; font-weight:800; margin:2px 0 6px; word-break:break-word; color:#333 }
 .document-box p.doc-meta{
-  font-size:.92rem; color:#6b7280; margin:0 0 10px; line-height:1.4; min-height:1.4em
+  font-size:.92rem; color:#666; margin:0 0 10px; line-height:1.4; min-height:1.4em
 }
 .doc-actions{ display:flex; gap:.5rem; flex-wrap:wrap }
 
@@ -127,12 +127,12 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
 .dropzone{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:6px; min-width:240px; min-height:90px; padding:14px 16px;
-  border:2px dashed #e5e7eb; border-radius:12px; background:#fff;
-  color:#374151; cursor:pointer; text-align:center;
+  border:2px dashed #444; border-radius:12px; background:#f9f9f9;
+  color:#333; cursor:pointer; text-align:center;
   transition:border-color .2s ease, box-shadow .2s ease, transform .12s ease;
 }
 .dropzone i{ font-size:1.35rem; color:#e50914 }
-.dropzone small{ color:#6b7280 }
+.dropzone small{ color:#666 }
 .dropzone:hover{ border-color:#e50914; box-shadow:0 0 0 4px rgba(229,9,20,.08) }
 .dropzone:focus{ outline:none }
 .dropzone:focus-visible{ box-shadow:0 0 0 4px rgba(229,9,20,.25) }
@@ -146,11 +146,11 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
 
 .file-hint{
   display:flex; align-items:center; gap:.5rem; margin-top:.75rem;
-  color:#374151; font-size:.95rem;
+  color:#333; font-size:.95rem;
 }
-.file-hint i{ color:#6b7280 }
+.file-hint i{ color:#666 }
 .file-hint .name{ font-weight:600; word-break:break-word }
-.file-hint .size{ color:#6b7280 }
+.file-hint .size{ color:#666 }
 
   </style>
 </head>
@@ -163,8 +163,8 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
   <a href="/dashboard"><i class="fa-solid fa-home"></i> Home</a>
   <a href="/signature"><i class="fa-solid fa-pen-alt"></i> Signature</a>
   <a href="/document"><i class="fa-solid fa-folder"></i> Documents</a>
-  <!-- <a href="/demande"><i class="fa-solid fa-history"></i> Demande</a> -->
-  <a href="/authentification"><i class="fa-solid fa-lock"></i> Authentification</a>
+  <!-- <a href="/demande"><i class="fa-solid fa-history"></i> Request</a> -->
+  <a href="/authentification"><i class="fa-solid fa-lock"></i> Authentication</a>
 </div>
 
 <div class="content">
@@ -173,10 +173,10 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
     <ng-container *ngIf="isLoggedIn; else loginButton">
       <i class="fa-solid fa-user"></i>
       <span style="margin-right: 15px; font-weight: bold;">{{ username }}</span>
-      <button (click)="logout()"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button>
+      <button (click)="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
     </ng-container>
     <ng-template #loginButton>
-      <button href="/signin"><i class="fa-solid fa-right-to-bracket"></i> Connexion</button>
+      <button href="/signin"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
     </ng-template>
   </div>
 
@@ -190,7 +190,7 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
       type="file"
       accept="*/*"
       (change)="onFileSelected($event)"
-      aria-label="Sélectionner un fichier à uploader"
+      aria-label="Select a file to upload"
     />
     <button
       (click)="uploadDocument()"
@@ -198,8 +198,8 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
       class="btn-upload"
       title="Uploader le document"
     >
-      <span *ngIf="!uploading"><i class="fa-solid fa-cloud-arrow-up"></i> Uploader</span>
-      <span *ngIf="uploading"><i class="fa-solid fa-spinner fa-spin"></i> Upload...</span>
+  <span *ngIf="!uploading"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</span>
+  <span *ngIf="uploading"><i class="fa-solid fa-spinner fa-spin"></i> Uploading...</span>
     </button>
   </div>
 
@@ -207,24 +207,24 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
   <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
   <div class="alert alert-danger" *ngIf="errorMsg">{{ errorMsg }}</div>
 </div>
-<label for="fileInput" class="visually-hidden">Sélectionner un fichier</label>
+<label for="fileInput" class="visually-hidden">Select a file</label>
 <input
   id="fileInput"
   type="file"
   accept="*/*"
   (change)="onFileSelected($event)"
-  aria-label="Sélectionner un fichier à uploader"
+  aria-label="Select a file to upload"
 />
 
 
 <!-- Liste des documents -->
 <div class="document-container">
   <div *ngIf="loading" class="loading">
-    <i class="fa-solid fa-spinner fa-spin"></i> Chargement des documents...
+    <i class="fa-solid fa-spinner fa-spin"></i> Loading documents...
   </div>
 
   <div *ngIf="!loading && documents?.length === 0" class="empty">
-    Aucun document pour le moment.
+    No documents yet.
   </div>
 
   <div class="document-list" *ngIf="!loading && documents?.length">
@@ -239,7 +239,7 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
           (click)="viewDocument(doc.id!, doc.fileName!)"
           title="Voir / Télécharger"
         >
-          <i class="fa-solid fa-eye"></i> Voir / Télécharger
+          <i class="fa-solid fa-eye"></i> View / Download
         </button>
 
         <button
@@ -247,7 +247,7 @@ h2{ font-size:1.4rem; margin:18px 0 8px; font-weight:800; color:#111 }
           (click)="deleteDocument(doc.id!)"
           title="Supprimer"
         >
-          <i class="fa-solid fa-trash"></i> Supprimer
+          <i class="fa-solid fa-trash"></i> Delete
         </button>
       </div>
     </div>

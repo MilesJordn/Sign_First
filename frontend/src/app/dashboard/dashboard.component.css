@@ -1,0 +1,103 @@
+/* Global styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex; min-height: 100vh; background: #ffffff; color: #333; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px; min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+  color: #fff; padding: 2rem 0; position: fixed; left: 0; top: 0; z-index: 1000;
+  border-right: 1px solid rgba(255, 255, 255, .08); box-shadow: 4px 0 18px rgba(0, 0, 0, .12);
+  animation: slideInLeft .5s ease-out;
+}
+.sidebar h2 { text-align: center; margin-bottom: 2.5rem; color: #e50914; }
+.sidebar nav { padding: 0 1rem; }
+.sidebar a {
+  display: flex; align-items: center; gap: .9rem;
+  padding: .9rem 1.2rem; margin-bottom: .4rem;
+  color: #cfcfcf; text-decoration: none; font-weight: 600; border-radius: 10px;
+  position: relative; transition: .25s ease;
+}
+.sidebar a:hover { background: #e50914; color: #fff; transform: translateX(6px); }
+.sidebar a i { width: 20px; text-align: center; }
+
+/* Content global */
+.content {
+  margin-left: 280px; flex: 1; min-height: 100vh;
+  background: white; display: flex; flex-direction: column;
+  animation: slideInRight .5s ease-out;
+}
+
+/* Navbar */
+.navbar {
+  background: #1a1a1a;
+  padding: 1rem 2rem;
+  display: flex; justify-content: flex-end; align-items: center; gap: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  position: sticky; top: 0; z-index: 100;
+}
+.navbar .user-info { display: flex; align-items: center; gap: .8rem; font-weight: 600; color: #333; }
+.navbar .user-info i { color: #e50914; }
+.navbar button, .btn {
+  background: linear-gradient(135deg, #e50914, #b20710);
+  color: #fff; padding: .6rem 1.2rem; border: none; border-radius: 10px; cursor: pointer;
+  font-weight: 600; display: inline-flex; align-items: center; gap: .4rem;
+  box-shadow: 0 2px 10px rgba(229, 9, 20, .28); transition: .2s;
+}
+.navbar button:hover, .btn:hover {
+  transform: translateY(-2px); box-shadow: 0 6px 18px rgba(229, 9, 20, .35);
+  background: linear-gradient(135deg, #b20710, #e50914);
+}
+
+/* Main content */
+.main-content { padding: 2rem; max-width: 1200px; margin: 0 auto; flex: 1; }
+.main-content h1 {
+  font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem; color: #333;
+}
+.main-content p { font-size: 1.05rem; color: #666; margin-bottom: 2rem; }
+
+/* Cards */
+.dashboard-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.dashboard-card {
+  background: white; padding: 1.6rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8); transition: .25s; position: relative; overflow: hidden;
+  animation: fadeInUp .6s ease both;
+}
+.dashboard-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #e50914, #b20710);
+}
+.dashboard-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }
+.dashboard-card h3 { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.dashboard-card i { color: #e50914; }
+.dashboard-card p { color: #666; }
+
+/* Animations */
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sidebar { width: 240px; }
+  .content { margin-left: 240px; }
+}
+@media (max-width: 768px) {
+  .sidebar { position: relative; width: 100%; min-height: auto; }
+  .content { margin-left: 0; }
+  .main-content { padding: 1.5rem; }
+}
+@media (max-width: 480px) {
+  .sidebar h2 { font-size: 1.5rem; }
+  .main-content h1 { font-size: 1.7rem; }
+  .dashboard-card { padding: 1.2rem; }
+}

@@ -3,16 +3,21 @@
   display: flex;
   height: 97vh;
   font-family: "Segoe UI", sans-serif;
-  background: #faf8f8de;
-  color: #faf5f5;
+  background: #ffffff;
+  color: #333;
   border-radius: 30px;
 }
 
 /* Partie gauche */
 .left {
   flex: 1;
-  background: url('https://cameroon-eco-business.info/wp-content/uploads/2025/08/IMG-20250811-WA0005.jpg') no-repeat center center/cover;
+  min-height: 300px;
+  background: url('../../assets/afriland-building.jpg') no-repeat center center/cover;
   position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 30px;
   border-radius: 30px;
 }
 .left::after {
@@ -20,26 +25,28 @@
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(49, 49, 49, 0.507);
+  background: rgba(3, 3, 3, 0.158);
+  backdrop-filter: blur(0px);
 }
 .left-text {
-  position: absolute;
-  bottom: 40px;
-  left: 40px;
+  position: relative;
   z-index: 2;
 }
 .left-text h1 {
   font-size: 2rem;
   color: #e50914;
   margin-bottom: 10px;
+  display: flex;
+  align-items: center;
 }
 .left-text h1 i {
-  animation: bounce 1.2s infinite;
+  margin-right: 10px;
+  animation: bounce 1.5s infinite;
 }
 .left-text p {
   font-size: 1rem;
   max-width: 300px;
-  color: #b4afaf;
+  color: #000;
 }
 
 /* Partie droite */
@@ -48,20 +55,21 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f8f7f700;
+  padding: 40px 20px;
+  min-width: 300px;
 }
 .form-box {
-  background: #f5f3f315;
+  background: #f9f9f9;
   padding: 40px;
   border-radius: 12px;
-  box-shadow: 0 8px 20px rgb(248, 247, 247);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1), 0 1px 5px rgba(0, 0, 0, 0.05);
   width: 100%;
   max-width: 400px;
 
 }
 .form-box h2 {
   text-align: center;
-  color: #000;
+  color: #333;
   margin-bottom: 20px;
   font-size: 1.8rem;
 }
@@ -75,18 +83,23 @@
   margin-bottom: 20px;
   position: relative;
 }
-.input-group input {
+.input-group input,
+.input-group select {
   width: 100%;
   padding: 12px 40px 12px 15px;
-  border: 1px solid #faf6f600;
+  border: 1px solid #ccc;
   border-radius: 8px;
-  background: #ffffff00;
-  color: #000;
+  background: #ffffff;
+  color: #333;
   font-size: 1rem;
-  border-bottom: #000000 2px solid;
+  transition: all 0.3s;
+  border-bottom: #ccc 2px solid;
 }
-.input-group input:focus {
-  outline: 2px solid #e50914;
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: #e50914;
+  box-shadow: 0 0 5px rgba(229,9,20,0.5);
 }
 .input-group i {
   position: absolute;
@@ -94,7 +107,14 @@
   top: 50%;
   transform: translateY(-50%);
   color: #e50914;
-  animation: pulse 1.5s infinite;
+  font-size: 1.2rem;
+  transition: transform 0.3s;
+}
+.input-group input:focus + i {
+  transform: translateY(-50%) scale(1.2);
+}
+.input-group select:focus + i {
+  transform: translateY(-50%) scale(1.2);
 }
 
 /* Bouton */
@@ -134,7 +154,7 @@
   text-align: center;
   margin-top: 15px;
   font-size: 0.9rem;
-  color: #555;
+  color: #666;
 }
 .extra a {
   color: #e50914;
@@ -146,10 +166,6 @@
   0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
   40% { transform: translateY(-8px); }
   60% { transform: translateY(-4px); }
-}
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.2); opacity: 0.7; }
 }
 @keyframes rotate {
   0% { transform: rotate(0deg); }

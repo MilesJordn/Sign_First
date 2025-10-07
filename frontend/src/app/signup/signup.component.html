@@ -3,14 +3,14 @@
   <div class="left">
     <div class="left-text">
       <h1><i class="fa-solid fa-user-plus"></i> A F B</h1>
-      <p>Rejoignez-nous et simplifiez vos transactions en toute sécurité grâce à notre solution moderne de signature numérique.</p>
+      <p>Join us and simplify your transactions securely with our modern digital signature solution.</p>
     </div>
   </div>
 
   <!-- Partie droite avec formulaire -->
   <div class="right">
     <div class="form-box">
-      <h2><i class="fa-solid fa-lock"></i> Inscription</h2>
+      <h2><i class="fa-solid fa-lock"></i> Sign Up</h2>
 
      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
 
@@ -18,7 +18,7 @@
   <div class="input-group">
     <input
       type="text"
-      placeholder="Nom d'utilisateur"
+      placeholder="Username"
       formControlName="username"
       [class.is-invalid]="f['username'].invalid && (f['username'].dirty || f['username'].touched)"
       required
@@ -26,15 +26,15 @@
     <i class="fa-solid fa-user"></i>
   </div>
   <div class="error" *ngIf="f['username'].invalid && (f['username'].dirty || f['username'].touched)">
-    <small *ngIf="f['username'].errors?.['required']">Le nom d'utilisateur est requis.</small>
-    <small *ngIf="f['username'].errors?.['minlength']">Au moins 2 caractères.</small>
+    <small *ngIf="f['username'].errors?.['required']">Username is required.</small>
+    <small *ngIf="f['username'].errors?.['minlength']">At least 2 characters.</small>
   </div>
 
   <!-- Email -->
   <div class="input-group">
     <input
       type="email"
-      placeholder="Votre email"
+      placeholder="Your email"
       formControlName="email"
       [class.is-invalid]="f['email'].invalid && (f['email'].dirty || f['email'].touched)"
       required
@@ -42,15 +42,15 @@
     <i class="fa-solid fa-envelope"></i>
   </div>
   <div class="error" *ngIf="f['email'].invalid && (f['email'].dirty || f['email'].touched)">
-    <small *ngIf="f['email'].errors?.['required']">L'email est requis.</small>
-    <small *ngIf="f['email'].errors?.['email']">Email invalide.</small>
+    <small *ngIf="f['email'].errors?.['required']">Email is required.</small>
+    <small *ngIf="f['email'].errors?.['email']">Invalid email.</small>
   </div>
 
   <!-- Poste (optionnel) -->
   <div class="input-group">
     <input
       type="text"
-      placeholder="Poste (optionnel)"
+      placeholder="Position (optional)"
       formControlName="poste"
     />
     <i class="fa-solid fa-briefcase"></i>
@@ -59,8 +59,8 @@
   <!-- Rôle -->
   <div class="input-group">
     <select formControlName="role">
-      <option value="USER">Utilisateur</option>
-      <option value="ADMIN">Administrateur</option>
+      <option value="USER">User</option>
+      <option value="ADMIN">Administrator</option>
     </select>
     <i class="fa-solid fa-user-shield"></i>
   </div>
@@ -69,7 +69,7 @@
   <div class="input-group">
     <input
       type="password"
-      placeholder="Mot de passe"
+      placeholder="Password"
       formControlName="password"
       [class.is-invalid]="f['password'].invalid && (f['password'].dirty || f['password'].touched)"
       required
@@ -77,15 +77,15 @@
     <i class="fa-solid fa-key"></i>
   </div>
   <div class="error" *ngIf="f['password'].invalid && (f['password'].dirty || f['password'].touched)">
-    <small *ngIf="f['password'].errors?.['required']">Le mot de passe est requis.</small>
-    <small *ngIf="f['password'].errors?.['minlength']">Au moins 6 caractères.</small>
+    <small *ngIf="f['password'].errors?.['required']">Password is required.</small>
+    <small *ngIf="f['password'].errors?.['minlength']">At least 6 characters.</small>
   </div>
 
   <!-- Confirmation mot de passe -->
   <div class="input-group">
     <input
       type="password"
-      placeholder="Confirmer le mot de passe"
+      placeholder="Confirm Password"
       formControlName="confirmPassword"
       [class.is-invalid]="(f['confirmPassword'].dirty || f['confirmPassword'].touched) && signupForm.errors?.['mismatch']"
       required
@@ -93,7 +93,7 @@
     <i class="fa-solid fa-key"></i>
   </div>
   <div class="error" *ngIf="(f['confirmPassword'].dirty || f['confirmPassword'].touched) && signupForm.errors?.['mismatch']">
-    <small>Les mots de passe ne correspondent pas.</small>
+    <small>Passwords do not match.</small>
   </div>
 
   <!-- Messages -->
@@ -102,15 +102,15 @@
 
   <!-- Bouton submit -->
   <button type="submit" class="btn" [disabled]="loading || signupForm.invalid">
-    <span *ngIf="!loading">S'inscrire</span>
-    <span *ngIf="loading">Inscription...</span>
+    <span *ngIf="!loading">Sign Up</span>
+    <span *ngIf="loading">Signing up...</span>
   </button>
 
 </form>
 
 
       <div class="extra">
-        <p>Vous avez déjà un compte ? <a href="signin">Connexion</a></p>
+        <p>Already have an account? <a href="signin">Login</a></p>
       </div>
     </div>
   </div>
