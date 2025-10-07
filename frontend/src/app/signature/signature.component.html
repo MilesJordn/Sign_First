@@ -1,149 +1,148 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Signature | Signature Électronique</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-</head>
-<body>
-
- <!-- Sidebar -->
+<!-- Sidebar -->
 <div class="sidebar">
-  <div class="brand">
-    <h2>S-First</h2>
-  </div>
-  <a href="/dashboard"><i class="fa-solid fa-home"></i> Home</a>
-  <a href="/signature"><i class="fa-solid fa-pen-alt"></i> Signature</a>
-  <a href="/document"><i class="fa-solid fa-folder"></i> Documents</a>
-  <!-- <a href="/demande"><i class="fa-solid fa-history"></i> demande</a> -->
-  <a href="/authentification"><i class="fa-solid fa-lock"></i> Authentification</a>
+  <h2><i class="fa-solid fa-file-signature"></i> S-First</h2>
+  <a routerLink="/dashboard"><i class="fa-solid fa-home"></i> Home</a>
+  <a routerLink="/signature"><i class="fa-solid fa-pen-alt"></i> Signature</a>
+  <a routerLink="/document"><i class="fa-solid fa-folder"></i> Document</a>
+  <a routerLink="/demande"><i class="fa-solid fa-history"></i> Request</a>
+  <a routerLink="/authentification"><i class="fa-solid fa-lock"></i> Authentication</a>
 </div>
 
-<!-- Content -->
-<div class="content">
-
-  <!-- Navbar -->
-  <div class="navbar">
-    <ng-container *ngIf="isLoggedIn; else loginButton">
-      <i class="fa-solid fa-user"></i>
-      <span style="margin-right: 15px; font-weight: bold;">{{ username }}</span>
-      <button (click)="logout()"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button>
-    </ng-container>
-    <ng-template #loginButton>
-      <button routerLink="/signin"><i class="fa-solid fa-right-to-bracket"></i> Connexion</button>
-    </ng-template>
-  </div>
-
-  <!-- signature.component.html -->
-<div class="signature-form">
-  <h2>{{ isEditing ? 'Modifier' : 'Créer' }} une signature</h2>
-
-  <label>
-    Nom de la signature
-    <input
-      type="text"
-      [(ngModel)]="selectedSignature.name"
-      placeholder="Nom de la signature"
-      required
-    />
-  </label>
-
-  <label>
-    URL de l’image ou DataURL Base64
-    <input
-      type="text"
-      [(ngModel)]="selectedSignature.imageUrl"
-      placeholder="https://… ou data:image/png;base64,…"
-    />
-  </label>
-
-  <div class="file-row">
-  <label for="fileInput">Télécharger une image de signature</label>
-  <input id="fileInput" type="file" accept="image/*" (change)="onFileSelected($event)" #fileInput />
-  <button type="button" (click)="fileInput.value=''; selectedSignature.imageUrl='';" class="secondary">
-    Effacer l’image
-  </button>
-  </div>
+<!-- Main content -->
+<div class="main-content">
 
 
-  <!-- Aperçu si image présente -->
-  <div class="preview" *ngIf="selectedSignature.imageUrl">
-    <img
-      [src]="selectedSignature.imageUrl"
-      alt="Aperçu de la signature"
-      width="220"
-      height="auto"
-      style="max-width: 100%;"
-    />
-  </div>
+  <!-- Main content area -->
+  <div class="main-content-area">
+    <h1>Electronic Signature Management</h1>
+    <p>Create, manage, and verify your digital signatures securely.</p>
 
-  <div class="actions">
-    <button
-      type="button"
-      (click)="saveSignature()"
-      [disabled]="isSaving || !selectedSignature.name || !selectedSignature.imageUrl"
-    >
-      {{ isEditing ? 'Mettre à jour' : 'Créer' }}
-    </button>
-
-    <button *ngIf="isEditing" type="button" (click)="resetForm()" class="secondary" [disabled]="isSaving">
-      Annuler
-    </button>
-  </div>
-
-  <!-- Messages -->
-  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
-  <p class="success" *ngIf="successMsg">{{ successMsg }}</p>
-</div>
-
-<hr />
-
-<div class="card">
-  <h2>Signature Verification</h2>
-
-  <label for="signatureFile">Upload your signature file:</label>
-  <input id="signatureFile" type="file" (change)="onFileSelected($event)" />
-
-  <button (click)="verifySignature()">Verify</button>
-
-  <div *ngIf="result">
-    <p *ngIf="result.match">✅ Signature verified! (Confidence: {{ result.confidence }})</p>
-    <p *ngIf="!result.match">❌ Signature does not match (Confidence: {{ result.confidence }})</p>
-  </div>
-</div>
- 
-<h3>Signatures existantes</h3>
-
-<ng-container *ngIf="signatures?.length; else emptyState">
-  <ul class="signature-list">
-    <li *ngFor="let sig of signatures; trackBy: trackById">
-      <div class="sig-row">
-        <div class="sig-info">
-          <strong>{{ sig.name }}</strong>
-          <img
-            *ngIf="sig.imageUrl"
-            [src]="sig.imageUrl"
-            alt="Signature - {{ sig.name }}"
-            width="80"
-            height="auto"
+    <!-- Create/Edit Signature Card -->
+    <div class="signature-card">
+      <h3><i class="fa-solid fa-plus"></i> {{ isEditing ? 'Edit' : 'Create' }} Signature</h3>
+      <div class="card-content">
+        <div class="form-group">
+          <label for="sigName">Signature Name</label>
+          <input
+            id="sigName"
+            type="text"
+            [(ngModel)]="selectedSignature.name"
+            placeholder="Enter signature name"
+            required
           />
         </div>
-        <div class="sig-actions">
-          <button type="button" (click)="selectSignature(sig)">Modifier</button>
-          <button type="button" (click)="deleteSignature(sig.id!)" class="danger">Supprimer</button>
+
+        <div class="form-group">
+          <label for="sigUrl">Image URL or Base64 DataURL</label>
+          <input
+            id="sigUrl"
+            type="text"
+            [(ngModel)]="selectedSignature.imageUrl"
+            placeholder="https://… or data:image/png;base64,…"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="fileInput">Or Upload a signature image</label>
+          <div class="file-input-group">
+            <input id="fileInput" type="file" accept="image/*" (change)="onFileSelected($event)" #fileInput />
+            <button type="button" (click)="fileInput.value=''; selectedSignature.imageUrl='';" class="btn-secondary">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview" *ngIf="selectedSignature.imageUrl">
+          <h4>Preview</h4>
+          <img
+            [src]="selectedSignature.imageUrl"
+            alt="Signature preview"
+            style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px;"
+          />
+        </div>
+
+        <div class="actions">
+          <button
+            class="btn"
+            (click)="saveSignature()"
+            [disabled]="isSaving || !selectedSignature.name || !selectedSignature.imageUrl"
+          >
+            <i class="fa-solid fa-save"></i> {{ isEditing ? 'Update' : 'Create' }}
+          </button>
+
+          <button *ngIf="isEditing" class="btn-secondary" (click)="resetForm()" [disabled]="isSaving">
+            <i class="fa-solid fa-times"></i> Cancel
+          </button>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages">
+          <p class="error" *ngIf="errorMsg"><i class="fa-solid fa-exclamation-triangle"></i> {{ errorMsg }}</p>
+          <p class="success" *ngIf="successMsg"><i class="fa-solid fa-check-circle"></i> {{ successMsg }}</p>
         </div>
       </div>
-    </li>
-  </ul>
-</ng-container>
+    </div>
 
-<ng-template #emptyState>
-  <p>Aucune signature pour le moment.</p>
-</ng-template>
+    <!-- Signature Verification Card -->
+    <div class="signature-card">
+      <h3><i class="fa-solid fa-search"></i> Signature Verification</h3>
+      <div class="card-content">
+        <div class="form-group">
+          <label for="signatureFile">Upload signature file to verify:</label>
+          <input id="signatureFile" type="file" accept="image/*" (change)="onFileSelected($event)" />
+        </div>
+
+        <button class="btn" (click)="verifySignature()">
+          <i class="fa-solid fa-check"></i> Verify Signature
+        </button>
+
+        <div *ngIf="result" class="verification-result">
+          <p *ngIf="result.match" class="success">
+            <i class="fa-solid fa-check-circle"></i> Signature verified! (Confidence: {{ result.confidence }}%)
+          </p>
+          <p *ngIf="!result.match" class="error">
+            <i class="fa-solid fa-times-circle"></i> Signature does not match (Confidence: {{ result.confidence }}%)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Existing Signatures Card -->
+    <div class="signature-card">
+      <h3><i class="fa-solid fa-list"></i> Your Signatures</h3>
+      <div class="card-content">
+        <ng-container *ngIf="signatures?.length; else emptyState">
+          <div class="signature-list">
+            <div *ngFor="let sig of signatures; trackBy: trackById" class="signature-item">
+              <div class="sig-info">
+                <strong>{{ sig.name }}</strong>
+                <img
+                  *ngIf="sig.imageUrl"
+                  [src]="sig.imageUrl"
+                  alt="Signature - {{ sig.name }}"
+                  class="sig-image"
+                />
+              </div>
+              <div class="sig-actions">
+                <button class="btn-edit" (click)="selectSignature(sig)">
+                  <i class="fa-solid fa-edit"></i> Edit
+                </button>
+                <button class="btn-danger" (click)="deleteSignature(sig.id!)">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #emptyState>
+          <div class="empty-state">
+            <i class="fa-solid fa-signature"></i>
+            <p>No signatures yet. Create your first signature above.</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
 </div>
-
-
-</body>
-</html>

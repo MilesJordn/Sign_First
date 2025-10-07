@@ -1,0 +1,6 @@
+- [x] Edit demande.component.css to change backgrounds to white, text to dark, keep sidebar unchanged
+- [x] Edit authentification.component.css to change backgrounds to white, text to dark, keep sidebar unchanged
+- [x] Edit dashboard.component.css to change backgrounds to white, text to dark, keep sidebar unchanged
+- [x] Edit signature.component.css to change backgrounds to white, text to dark, keep sidebar unchanged
+- [x] Edit document.component.html inline styles to change backgrounds to white, text to dark, keep sidebar unchanged
+- [ ] Test the changes by running the application

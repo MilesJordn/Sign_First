@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs/operators';
 import { SignatureService, SignatureDTO } from '../services/signature.service';
@@ -17,7 +18,7 @@ import { SignatureService, SignatureDTO } from '../services/signature.service';
   templateUrl: './signature.component.html',
   styleUrls: ['./signature.component.css'],
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SignatureComponent implements OnInit {

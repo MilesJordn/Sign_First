@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { DocumentSignService } from '../services/document-sign.service'; // Importer le service DocumentSign
 import { NotificationService } from '../services/notification.service'; // Import Notification Service
+import { UserService, User } from '../services/user.service'; // Import User Service
 import { FormsModule } from '@angular/forms';
-import { StompService } from '@stomp/ng2-stompjs';
 @Component({
   selector: 'app-demande',
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   standalone: true,
   templateUrl:'./demande.component.html',
   styleUrls: ['./demande.component.css'],
@@ -21,15 +22,18 @@ export class DemandeComponent implements OnInit {
   documentStatus: string = '';
   file: File | null = null;
   notifications: string[] = []; // Define the notifications array
+  users: User[] = []; // Define the users array
 
   constructor(
     private router: Router,
     private documentSignService: DocumentSignService,
-    private notificationService: NotificationService // Inject the Notification Service
+    private notificationService: NotificationService, // Inject the Notification Service
+    private userService: UserService // Inject the User Service
   ) {}
 
   ngOnInit(): void {
     this.checkLoginStatus();
+    this.loadUsers(); // Load users for signers selection
     this.subscribeToNotifications(); // Subscribe to notifications on component init
   }
 
@@ -43,6 +47,15 @@ export class DemandeComponent implements OnInit {
     if (!this.isLoggedIn) {
       this.router.navigate(['/signin']);
     }
+  }
+
+  /** Charge la liste des utilisateurs */
+  private loadUsers(): void {
+    this.userService.getAllUsers().subscribe(users => {
+      this.users = users;
+    }, error => {
+      console.error('Erreur lors du chargement des utilisateurs', error);
+    });
   }
 
   /** Déconnexion */

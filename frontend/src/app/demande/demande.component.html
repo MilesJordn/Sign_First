@@ -1,169 +1,119 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lancer une demande de signature</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI", sans-serif; }
-    body { display:flex; min-height:100vh; background:#f4f4f4; }
-
-    /* Sidebar */
-    .sidebar {
-      width:220px;
-      background:#111;
-      color:#fff;
-      display:flex;
-      flex-direction:column;
-      padding-top:20px;
-      position:fixed;
-      height:100%;
-    }
-    .sidebar h2 { text-align:center; margin-bottom:30px; color:#e50914; }
-    .sidebar a { padding:15px 20px; display:flex; align-items:center; color:#fff; text-decoration:none; font-size:1rem; transition:0.3s; }
-    .sidebar a i { margin-right:10px; }
-    .sidebar a:hover { background:#e50914; }
-
-    /* Main content */
-    .main-content { margin-left:220px; flex:1; display:flex; flex-direction:column; }
-
-    /* Navbar */
-    .navbar { height:60px; background:#fff; display:flex; justify-content:flex-end; align-items:center; padding:0 20px; box-shadow:0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-    .navbar button { background:#e50914; color:#fff; border:none; padding:8px 15px; border-radius:8px; cursor:pointer; font-weight:bold; transition:0.3s; }
-    .navbar button:hover { background:#b20710; }
-
-    /* Form container */
-    .form-container {
-      background:#fff;
-      margin:20px auto;
-      padding:30px 40px;
-      border-radius:12px;
-      box-shadow:0 10px 25px rgba(0,0,0,0.1);
-      max-width:800px;
-    }
-    .form-header { text-align:center; margin-bottom:30px; }
-    .form-header h2 { color:#111; font-size:1.8rem; }
-    .form-header p { color:#e50914; margin-top:5px; }
-
-    /* Form groups */
-    .input-group { margin-bottom:20px; display:flex; flex-direction:column; }
-    .input-group label { font-weight:bold; margin-bottom:5px; }
-    .input-group input[type="file"] { padding:10px; }
-    .input-group textarea { padding:10px; border-radius:8px; border:1px solid #ccc; resize:none; font-size:1rem; }
-
-    /* Multi-select / users */
-    .users-list { display:flex; flex-wrap:wrap; gap:10px; }
-    .user-item { display:flex; align-items:center; background:#f0f0f0; padding:8px 12px; border-radius:8px; cursor:pointer; transition:0.3s; }
-    .user-item input { margin-right:8px; }
-    .user-item:hover { background:#e50914; color:#fff; }
-
-    /* Submit */
-    .btn { background:#e50914; color:#fff; border:none; padding:12px 20px; border-radius:8px; cursor:pointer; font-weight:bold; transition:0.3s; width:100%; font-size:1rem; }
-    .btn:hover { background:#b20710; }
-
-    /* Responsive */
-    @media(max-width:768px){
-      .sidebar { width:60px; padding-top:10px; }
-      .sidebar h2{display:none;}
-      .sidebar a{justify-content:center;font-size:0.9rem;}
-      .sidebar a i{margin:0;}
-      .main-content{margin-left:60px;}
-      .form-container{padding:20px;}
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Sidebar -->
-  <div class="sidebar">
-    <h2><i class="fa-solid fa-file-signature"></i> S-First</h2>
-    <a href="/dashboard"><i class="fa-solid fa-home"></i> Home</a>
-    <a href="signature"><i class="fa-solid fa-file-signature"></i> Signature</a>
-    <a href="document"><i class="fa-solid fa-file"></i> Document</a>
-    <!-- <a href="demande"><i class="fa-solid fa-clock-rotate-left"></i> demande</a> -->
-    <a href="authentification"><i class="fa-solid fa-lock"></i> Authentification</a>
-  </div>
-
-  <!-- Main content -->
-  <div class="main-content">
-    <!-- Navbar -->
-    <div class="navbar">
-      <i class="fa-solid fa-user"></i>
-      <button><i class="fa-solid fa-right-to-bracket"></i> Connexion</button>
-    </div>
-<div class="document-container">
-  <!-- Check if user is logged in -->
-  <div *ngIf="!isLoggedIn">
-    <p>You are not logged in. Please <a href="/signin">sign in</a> to upload and sign documents.</p>
-  </div>
-
-  <!-- Document Upload Section -->
-  <div *ngIf="isLoggedIn" class="upload-section">
-  <h3>Upload Document</h3>
-
-  <label for="fileInput">Choose a document:</label>
-  <input id="fileInput" type="file" (change)="onFileChange($event)" />
-
-  <button (click)="uploadDocument()" [disabled]="!file">Upload Document</button>
-
-  <div *ngIf="documentId">
-    <p>Document uploaded successfully! Document ID: {{ documentId }}</p>
-  </div>
-  </div>
-
-
-  <!-- Select Signers Section -->
-  <div *ngIf="documentId" class="select-signers-section">
-    <h3>Select Signers</h3>
-
-    <label for="signers">Choose Signers:</label>
-    <select id="signers" multiple [(ngModel)]="selectedSigners">
-      <!-- Example of dynamically rendering signers from a user list -->
-      <option *ngFor="let user of users" [value]="user.id">{{ user.username }}</option>
-    </select>
-
-    <button (click)="selectSigners()">Add Signers</button>
-
-    <div *ngIf="selectedSigners.length">
-      <p>Selected signers: {{ selectedSigners.join(', ') }}</p>
-    </div>
-  </div>
-
-  <!-- Document Status Section -->
-  <div *ngIf="documentId" class="document-status-section">
-    <h3>Document Status</h3>
-    <button (click)="getDocumentStatus()">Get Status</button>
-
-    <div *ngIf="documentStatus">
-      <p>Status: {{ documentStatus }}</p>
-    </div>
-  </div>
-
-  <!-- Sign Document Section -->
-  <div *ngIf="documentId && documentStatus === 'PENDING'" class="sign-document-section">
-    <h3>Sign Document</h3>
-    <button (click)="signDocument()">Sign Document</button>
-  </div>
-
-  <!-- Download Signed Document Section -->
-  <div *ngIf="documentStatus === 'SIGNED'" class="download-document-section">
-    <h3>Download Signed Document</h3>
-    <button (click)="downloadSignedDocument()">Download</button>
-  </div>
-
-  <!-- Notifications Section -->
-  <div class="notifications" *ngIf="notifications.length > 0">
-    <h3>Notifications</h3>
-    <ul>
-      <li *ngFor="let notification of notifications">
-        {{ notification }}
-      </li>
-    </ul>
-  </div>
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2><i class="fa-solid fa-file-signature"></i> S-First</h2>
+  <a routerLink="/dashboard"><i class="fa-solid fa-home"></i> Home</a>
+  <a routerLink="/signature"><i class="fa-solid fa-pen-alt"></i> Signature</a>
+  <a routerLink="/document"><i class="fa-solid fa-folder"></i> Document</a>
+  <a routerLink="/demande"><i class="fa-solid fa-history"></i> Request</a>
+  <a routerLink="/authentification"><i class="fa-solid fa-lock"></i> Authentication</a>
 </div>
 
+<!-- Main content -->
+<div class="main-content">
+  <!-- Navbar -->
+  <div class="navbar">
+    <i class="fa-solid fa-user"></i>
+    <button (click)="logout()"><i class="fa-solid fa-right-to-bracket"></i> Logout</button>
   </div>
 
-</body>
-</html>
+  <!-- Main content area -->
+  <div class="main-content-area">
+    <h1>Launch a Signature Request</h1>
+    <p>Upload your document, select signers, and manage the signing process securely.</p>
+
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+      <div class="progress-step" [class.active]="!documentId" [class.completed]="documentId">
+        <div class="step-icon"><i class="fa-solid fa-upload"></i></div>
+        <span>Upload Document</span>
+      </div>
+      <div class="progress-line" [class.active]="documentId"></div>
+      <div class="progress-step" [class.active]="documentId && !documentStatus" [class.completed]="documentStatus">
+        <div class="step-icon"><i class="fa-solid fa-users"></i></div>
+        <span>Select Signers</span>
+      </div>
+      <div class="progress-line" [class.active]="documentStatus"></div>
+      <div class="progress-step" [class.active]="documentStatus === 'PENDING'" [class.completed]="documentStatus === 'SIGNED'">
+        <div class="step-icon"><i class="fa-solid fa-signature"></i></div>
+        <span>Sign Document</span>
+      </div>
+      <div class="progress-line" [class.active]="documentStatus === 'SIGNED'"></div>
+      <div class="progress-step" [class.active]="documentStatus === 'SIGNED'">
+        <div class="step-icon"><i class="fa-solid fa-download"></i></div>
+        <span>Download</span>
+      </div>
+    </div>
+
+    <!-- Check if user is logged in -->
+    <div *ngIf="!isLoggedIn" class="auth-message">
+      <p>You are not logged in. Please <a routerLink="/signin">sign in</a> to upload and sign documents.</p>
+    </div>
+
+    <!-- Document Upload Section -->
+    <div *ngIf="isLoggedIn" class="request-card">
+      <h3><i class="fa-solid fa-upload"></i> Upload Document</h3>
+      <div class="card-content">
+        <label for="fileInput">Choose a document:</label>
+        <input id="fileInput" type="file" (change)="onFileChange($event)" />
+        <button class="btn" (click)="uploadDocument()" [disabled]="!file">Upload Document</button>
+        <div *ngIf="documentId" class="success-message">
+          <p>Document uploaded successfully! Document ID: {{ documentId }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Select Signers Section -->
+    <div *ngIf="documentId" class="request-card">
+      <h3><i class="fa-solid fa-users"></i> Select Signers</h3>
+      <div class="card-content">
+        <label for="signers">Choose Signers:</label>
+        <select id="signers" multiple [(ngModel)]="selectedSigners">
+          <option *ngFor="let user of users" [value]="user.id">{{ user.username }}</option>
+        </select>
+        <button class="btn" (click)="selectSigners()">Add Signers</button>
+        <div *ngIf="selectedSigners.length" class="info-message">
+          <p>Selected signers: {{ selectedSigners.join(', ') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Document Status Section -->
+    <div *ngIf="documentId" class="request-card">
+      <h3><i class="fa-solid fa-info-circle"></i> Document Status</h3>
+      <div class="card-content">
+        <button class="btn" (click)="getDocumentStatus()">Get Status</button>
+        <div *ngIf="documentStatus" class="status-display">
+          <p>Status: <span class="status-{{ documentStatus.toLowerCase() }}">{{ documentStatus }}</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign Document Section -->
+    <div *ngIf="documentId && documentStatus === 'PENDING'" class="request-card">
+      <h3><i class="fa-solid fa-signature"></i> Sign Document</h3>
+      <div class="card-content">
+        <button class="btn" (click)="signDocument()">Sign Document</button>
+      </div>
+    </div>
+
+    <!-- Download Signed Document Section -->
+    <div *ngIf="documentStatus === 'SIGNED'" class="request-card">
+      <h3><i class="fa-solid fa-download"></i> Download Signed Document</h3>
+      <div class="card-content">
+        <button class="btn" (click)="downloadSignedDocument()">Download</button>
+      </div>
+    </div>
+
+    <!-- Notifications Section -->
+    <div *ngIf="notifications.length > 0" class="request-card">
+      <h3><i class="fa-solid fa-bell"></i> Notifications</h3>
+      <div class="card-content">
+        <ul class="notification-list">
+          <li *ngFor="let notification of notifications" class="notification-item">
+            {{ notification }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

@@ -16,10 +16,10 @@ export class NotificationService {
    * @returns Observable avec les données du document signé
    */
   listenForDocumentSigned(): Observable<any> {
-    return this.wsService.listenForDocumentSigned().pipe(
+    return this.wsService.messages$.pipe(
       map((message) => {
         try {
-          return JSON.parse(message.body); // Parse le message reçu
+          return message; // Already parsed in wsService
         } catch (error) {
           console.error('Erreur parsing document signé:', error);
           return null;

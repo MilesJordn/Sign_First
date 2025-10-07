@@ -16,7 +16,7 @@ export interface User {
 })
 export class UserService {
 
-  private readonly apiUrl = 'http://localhost:9091/api/users'; // URL de ton API backend
+  private readonly apiUrl = 'http://localhost:9091/api/auth'; // URL de ton API backend
 
   constructor(private http: HttpClient) {}
 

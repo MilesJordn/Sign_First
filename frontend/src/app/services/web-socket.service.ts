@@ -2,10 +2,8 @@
 import { Injectable } from '@angular/core';
 import { Client, Message } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
-import { RxStompService } from '@stomp/ng2-stompjs';
 import { environment } from '../../environment/environment';
 import { Observable, Subject } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +12,7 @@ export class WebSocketService {
   private client: Client;
   private messageSubject = new Subject<any>();
 
-  constructor(private rxStompService: RxStompService) {
+  constructor() {
     this.client = new Client({
       brokerURL: `${environment.apiBaseUrl.replace(/^http/, 'ws')}/ws`, // WS URL
       connectHeaders: {
@@ -51,14 +49,5 @@ export class WebSocketService {
 
   send(destination: string, body: any) {
     this.client.publish({ destination, body: JSON.stringify(body) });
-  }
-
-    /**
-   * Écoute les documents signés
-   */
-  listenForDocumentSigned(): Observable<any> {
-    return this.rxStompService.watch('/topic/document-signed').pipe(
-      map(message => JSON.parse(message.body))
-    );
   }
 }
